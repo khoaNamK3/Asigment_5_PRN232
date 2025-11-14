@@ -1,0 +1,6 @@
+@EVServiceCenter.UserShiftsNamPk.Microservices.NamPK_HostAddress = http://localhost:5243
+
+GET {{EVServiceCenter.UserShiftsNamPk.Microservices.NamPK_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

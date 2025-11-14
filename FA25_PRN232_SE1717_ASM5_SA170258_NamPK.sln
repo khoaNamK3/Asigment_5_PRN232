@@ -1,0 +1,51 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36429.23 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EVServiceCenter.BusinessObject.Shared.Models.NamPK", "EVServiceCenter.BusinessObject.Shared.Models.NamPK\EVServiceCenter.BusinessObject.Shared.Models.NamPK.csproj", "{D702CB12-75B8-44B4-AC72-CD4217086A25}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EVServiceCenter.UserShiftsNamPk.Microservices.NamPK", "EVServiceCenter.UserShiftsNamPk.Microservices.NamPK\EVServiceCenter.UserShiftsNamPk.Microservices.NamPK.csproj", "{F834E46C-2C36-4B0D-A417-134C3318F6AC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EVServiceCenter.ShiftsNamPk.Microservices.NamPK", "EVServiceCenter.ShiftsNamPk.Microservices.NamPK\EVServiceCenter.ShiftsNamPk.Microservices.NamPK.csproj", "{82A3D0D5-6309-44B4-9447-05B15174414E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EVServiceCenter.OcelotAPIGateway.NamPK", "EVServiceCenter.OcelotAPIGateway.NamPK\EVServiceCenter.OcelotAPIGateway.NamPK.csproj", "{94A4617F-14A4-41C2-BDF4-E46A76A6EE97}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EVServiceCenter.MauiBlazorApp.NamPK", "EVServiceCenter.MauiBlazorApp.NamPK\EVServiceCenter.MauiBlazorApp.NamPK.csproj", "{257AA82E-37EF-4C53-A5D9-068598F0B5BB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D702CB12-75B8-44B4-AC72-CD4217086A25}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D702CB12-75B8-44B4-AC72-CD4217086A25}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D702CB12-75B8-44B4-AC72-CD4217086A25}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D702CB12-75B8-44B4-AC72-CD4217086A25}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F834E46C-2C36-4B0D-A417-134C3318F6AC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F834E46C-2C36-4B0D-A417-134C3318F6AC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F834E46C-2C36-4B0D-A417-134C3318F6AC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F834E46C-2C36-4B0D-A417-134C3318F6AC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{82A3D0D5-6309-44B4-9447-05B15174414E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{82A3D0D5-6309-44B4-9447-05B15174414E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{82A3D0D5-6309-44B4-9447-05B15174414E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{82A3D0D5-6309-44B4-9447-05B15174414E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{94A4617F-14A4-41C2-BDF4-E46A76A6EE97}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{94A4617F-14A4-41C2-BDF4-E46A76A6EE97}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{94A4617F-14A4-41C2-BDF4-E46A76A6EE97}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{94A4617F-14A4-41C2-BDF4-E46A76A6EE97}.Release|Any CPU.Build.0 = Release|Any CPU
+		{257AA82E-37EF-4C53-A5D9-068598F0B5BB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{257AA82E-37EF-4C53-A5D9-068598F0B5BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{257AA82E-37EF-4C53-A5D9-068598F0B5BB}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{257AA82E-37EF-4C53-A5D9-068598F0B5BB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{257AA82E-37EF-4C53-A5D9-068598F0B5BB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{257AA82E-37EF-4C53-A5D9-068598F0B5BB}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C9DA331D-C8CD-4927-9855-3A8CC3718389}
+	EndGlobalSection
+EndGlobal

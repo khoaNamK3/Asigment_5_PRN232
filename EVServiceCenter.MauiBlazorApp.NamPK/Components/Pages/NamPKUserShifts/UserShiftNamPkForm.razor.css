@@ -1,0 +1,31 @@
+﻿.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+}
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+    }
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+button {
+    min-width: 120px;
+    font-weight: 500;
+    border-radius: 8px;
+}

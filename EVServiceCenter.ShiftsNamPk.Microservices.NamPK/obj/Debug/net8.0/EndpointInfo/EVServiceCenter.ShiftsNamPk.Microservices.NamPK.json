@@ -1,0 +1,1260 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "EVServiceCenter.ShiftsNamPk.Microservices.NamPK",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/ShiftsNamPks": {
+      "get": {
+        "tags": [
+          "ShiftsNamPks"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ShiftsNamPk"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ShiftsNamPk"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ShiftsNamPk"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "ShiftsNamPks"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShiftsNamPk"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShiftsNamPk"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShiftsNamPk"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ShiftsNamPks/{id}": {
+      "get": {
+        "tags": [
+          "ShiftsNamPks"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShiftsNamPk"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShiftsNamPk"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShiftsNamPk"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "ShiftsNamPks"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/WeatherForecast": {
+      "get": {
+        "tags": [
+          "WeatherForecast"
+        ],
+        "operationId": "GetWeatherForecast",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherForecast"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherForecast"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherForecast"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CarThuannt": {
+        "type": "object",
+        "properties": {
+          "carThuanntId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "carName": {
+            "type": "string",
+            "nullable": true
+          },
+          "maxEnergy": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "maintenanceDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "nextMaintenanceDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "carTypeId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "color": {
+            "type": "string",
+            "nullable": true
+          },
+          "licensePlate": {
+            "type": "string",
+            "nullable": true
+          },
+          "manufacture": {
+            "type": "string",
+            "nullable": true
+          },
+          "currentKm": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "carType": {
+            "$ref": "#/components/schemas/CarTypeThuannt"
+          },
+          "maintainingDuynts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MaintainingDuynt"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarTypeThuannt": {
+        "type": "object",
+        "properties": {
+          "carTypeThuanntId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "manufacture": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "type": "string",
+            "nullable": true
+          },
+          "basePrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "carThuannts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CarThuannt"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CenterPartThanNth": {
+        "type": "object",
+        "properties": {
+          "centerPartThanNthid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "partId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "centerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "availableQuantity": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "minimumQuantity": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "partStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "center": {
+            "$ref": "#/components/schemas/ServiceCenterHieupt"
+          },
+          "part": {
+            "$ref": "#/components/schemas/PartThanNth"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CenterRevenueHieuPt": {
+        "type": "object",
+        "properties": {
+          "centerRevenueHieuPtid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "serviceCenterId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "revenueTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "expense": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "revenue": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "netProfit": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "reportPeriod": {
+            "type": "string",
+            "nullable": true
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "reportBy": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "reportByNavigation": {
+            "$ref": "#/components/schemas/SystemUserAccount"
+          },
+          "serviceCenter": {
+            "$ref": "#/components/schemas/ServiceCenterHieupt"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Certificate": {
+        "type": "object",
+        "properties": {
+          "certificateId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "specialized": {
+            "type": "string",
+            "nullable": true
+          },
+          "schoolName": {
+            "type": "string",
+            "nullable": true
+          },
+          "achievement": {
+            "type": "string",
+            "nullable": true
+          },
+          "graduation": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "user": {
+            "$ref": "#/components/schemas/SystemUserAccount"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Feedback": {
+        "type": "object",
+        "properties": {
+          "feedbackId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "serviceCenterId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "detailFeedback": {
+            "type": "string",
+            "nullable": true
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "serviceCenter": {
+            "$ref": "#/components/schemas/ServiceCenterHieupt"
+          },
+          "user": {
+            "$ref": "#/components/schemas/SystemUserAccount"
+          }
+        },
+        "additionalProperties": false
+      },
+      "MaintainingDuynt": {
+        "type": "object",
+        "properties": {
+          "maintainingDuyntId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "carId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "orderId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "serviceId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "maintainingTypeId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "technicianId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "car": {
+            "$ref": "#/components/schemas/CarThuannt"
+          },
+          "maintainingType": {
+            "$ref": "#/components/schemas/MaintaningTypeDuynt"
+          },
+          "order": {
+            "$ref": "#/components/schemas/OrderLamtv"
+          },
+          "service": {
+            "$ref": "#/components/schemas/ServiceThongnm"
+          },
+          "technician": {
+            "$ref": "#/components/schemas/SystemUserAccount"
+          }
+        },
+        "additionalProperties": false
+      },
+      "MaintaningTypeDuynt": {
+        "type": "object",
+        "properties": {
+          "maintainingTypeDuyntId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maintaningTypeName": {
+            "type": "string",
+            "nullable": true
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "isInstalled": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "maintainingDuynts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MaintainingDuynt"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "OrderLamtv": {
+        "type": "object",
+        "properties": {
+          "orderLamtvId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "orderTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "orderStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "paymentMethod": {
+            "type": "string",
+            "nullable": true
+          },
+          "serviceCenterId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "maintainingDuynts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MaintainingDuynt"
+            },
+            "nullable": true
+          },
+          "orderType": {
+            "$ref": "#/components/schemas/OrderTypeLamtv"
+          },
+          "serviceCenter": {
+            "$ref": "#/components/schemas/ServiceCenterHieupt"
+          },
+          "user": {
+            "$ref": "#/components/schemas/SystemUserAccount"
+          }
+        },
+        "additionalProperties": false
+      },
+      "OrderTypeLamtv": {
+        "type": "object",
+        "properties": {
+          "orderTypeLamtvId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "orderTypeName": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "orderLamtvs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLamtv"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PartThanNth": {
+        "type": "object",
+        "properties": {
+          "partThanNthid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "partName": {
+            "type": "string",
+            "nullable": true
+          },
+          "price": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "companyName": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "centerPartThanNths": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CenterPartThanNth"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ServiceCenterHieupt": {
+        "type": "object",
+        "properties": {
+          "serviceCenterHieuptId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "serviceCenterName": {
+            "type": "string",
+            "nullable": true
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "timeOpen": {
+            "type": "string",
+            "format": "time",
+            "nullable": true
+          },
+          "timeClose": {
+            "type": "string",
+            "format": "time",
+            "nullable": true
+          },
+          "rating": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "phoneNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "centerPartThanNths": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CenterPartThanNth"
+            },
+            "nullable": true
+          },
+          "centerRevenueHieuPts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CenterRevenueHieuPt"
+            },
+            "nullable": true
+          },
+          "feedbacks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Feedback"
+            },
+            "nullable": true
+          },
+          "orderLamtvs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLamtv"
+            },
+            "nullable": true
+          },
+          "serviceThongnms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceThongnm"
+            },
+            "nullable": true
+          },
+          "shiftsNamPks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShiftsNamPk"
+            },
+            "nullable": true
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceThongnm"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ServiceFeedback": {
+        "type": "object",
+        "properties": {
+          "serviceFeedbackId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "serviceId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "feedbackDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "service": {
+            "$ref": "#/components/schemas/ServiceThongnm"
+          },
+          "user": {
+            "$ref": "#/components/schemas/SystemUserAccount"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ServiceThongnm": {
+        "type": "object",
+        "properties": {
+          "serviceThongnmId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "serviceTypeId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "serviceName": {
+            "type": "string",
+            "nullable": true
+          },
+          "totalPrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "timeMaintenance": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "durationTime": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "category": {
+            "type": "string",
+            "nullable": true
+          },
+          "serviceCenterId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "maintainingDuynts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MaintainingDuynt"
+            },
+            "nullable": true
+          },
+          "serviceCenter": {
+            "$ref": "#/components/schemas/ServiceCenterHieupt"
+          },
+          "serviceFeedbacks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceFeedback"
+            },
+            "nullable": true
+          },
+          "serviceType": {
+            "$ref": "#/components/schemas/ServiceTypeThongnm"
+          },
+          "serviceCenters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceCenterHieupt"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ServiceTypeThongnm": {
+        "type": "object",
+        "properties": {
+          "maintainingTypeDuyntId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "premium": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isInstalled": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "serviceThongnms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceThongnm"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ShiftsNamPk": {
+        "type": "object",
+        "properties": {
+          "shiftNamPkId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "timeStart": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "timeEnd": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "workingNote": {
+            "type": "string",
+            "nullable": true
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "managerId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "shiftStatus": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "serviceCenterId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "manager": {
+            "$ref": "#/components/schemas/SystemUserAccount"
+          },
+          "serviceCenter": {
+            "$ref": "#/components/schemas/ServiceCenterHieupt"
+          },
+          "userShiftsNamPks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserShiftsNamPk"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemUserAccount": {
+        "type": "object",
+        "properties": {
+          "userAccountId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "userName": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "fullName": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "employeeCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "roleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "requestCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "applicationCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "modifiedDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "modifiedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "centerRevenueHieuPts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CenterRevenueHieuPt"
+            },
+            "nullable": true
+          },
+          "certificates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Certificate"
+            },
+            "nullable": true
+          },
+          "feedbacks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Feedback"
+            },
+            "nullable": true
+          },
+          "maintainingDuynts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MaintainingDuynt"
+            },
+            "nullable": true
+          },
+          "orderLamtvs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLamtv"
+            },
+            "nullable": true
+          },
+          "serviceFeedbacks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceFeedback"
+            },
+            "nullable": true
+          },
+          "shiftsNamPks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShiftsNamPk"
+            },
+            "nullable": true
+          },
+          "userShiftsNamPks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserShiftsNamPk"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserShiftsNamPk": {
+        "type": "object",
+        "properties": {
+          "userShiftsNamPkId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "shiftId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "managerNote": {
+            "type": "string",
+            "nullable": true
+          },
+          "workingStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "rating": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "checkInTime": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "isOvertime": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isAbsent": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "penaltyAmount": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "bonusAmount": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "shift": {
+            "$ref": "#/components/schemas/ShiftsNamPk"
+          },
+          "user": {
+            "$ref": "#/components/schemas/SystemUserAccount"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WeatherForecast": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "temperatureC": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "temperatureF": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "summary": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "EVServiceCenter.UserShiftsNamPk.Microservices.NamPK\\EVServiceCenter.UserShiftsNamPk.Microservices.NamPK.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "EVServiceCenter.ShiftsNamPk.Microservices.NamPK\\EVServiceCenter.ShiftsNamPk.Microservices.NamPK.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "EVServiceCenter.OcelotAPIGateway.NamPK\\EVServiceCenter.OcelotAPIGateway.NamPK.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "EVServiceCenter.MauiBlazorApp.NamPK\\EVServiceCenter.MauiBlazorApp.NamPK.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

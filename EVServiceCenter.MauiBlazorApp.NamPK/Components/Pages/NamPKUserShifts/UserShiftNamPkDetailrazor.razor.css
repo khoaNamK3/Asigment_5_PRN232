@@ -1,0 +1,31 @@
+﻿.detail-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+    .detail-card h3 {
+        text-align: center;
+        color: #2b2d42;
+        margin-bottom: 20px;
+    }
+
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .detail-table th {
+        text-align: left;
+        background-color: #f7f7f7;
+        width: 40%;
+        padding: 10px;
+    }
+
+    .detail-table td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+    }

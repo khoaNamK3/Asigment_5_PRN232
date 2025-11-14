@@ -1,0 +1,200 @@
+﻿@page "/NamPKUserShifts/user-shift-list"
+@using EVServiceCenter.MauiBlazorApp.NamPK.Models
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JSRuntime
+
+<h2 class="page-title">📋 User Shift Nam PK List</h2>
+
+<!-- 🔍 Search Section -->
+<div class="search-card">
+    <input type="text" placeholder="Search by Manager Note" class="search-input" @bind="searchNote" />
+    <button class="btn btn-primary" @onclick="OnSearch">🔍 Search</button>
+    <button class="btn btn-secondary" @onclick="OnReset">♻️ Reset</button>
+</div>
+
+<!-- 🧰 Toolbar -->
+<div class="toolbar">
+    <button class="btn btn-success" @onclick="NavigateToCreate">➕ Create</button>
+    <button class="btn btn-warning" @onclick="NavigateToEdit">✏️ Edit</button>
+    <button class="btn btn-danger" @onclick="() => ConfirmDelete(selectedId)">🗑️ Delete</button>
+    <button class="btn btn-info" @onclick="NavigateToDetail">📄 Detail</button>
+</div>
+
+<!-- 📋 Table -->
+@if (isLoading)
+{
+    <div class="loading-container">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+}
+else if (UserShifts == null || !UserShifts.Any())
+{
+    <p class="no-data">No records found.</p>
+}
+else
+{
+    <div class="table-wrapper">
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Select</th>
+                    <th>ID</th>
+                    <th>ShiftId</th>
+                    <th>UserId</th>
+                    <th>ManagerNote</th>
+                    <th>WorkingStatus</th>
+                    <th>Rating</th>
+                    <th>CheckInTime</th>
+                    <th>IsOvertime</th>
+                    <th>IsAbsent</th>
+                    <th>Bonus</th>
+                    <th>Penalty</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in UserShifts)
+                {
+                    <tr class="@(selectedId == item.UserShiftsNamPkId ? "selected-row" : "")"
+                        @onclick="() => SelectRow(item.UserShiftsNamPkId)">
+                        <td><input type="radio" checked="@(selectedId == item.UserShiftsNamPkId)" /></td>
+                        <td>@item.UserShiftsNamPkId</td>
+                        <td>@item.ShiftId</td>
+                        <td>@item.UserId</td>
+                        <td>@item.ManagerNote</td>
+                        <td>@item.WorkingStatus</td>
+                        <td>@item.Rating</td>
+                        <td>@item.CheckInTime?.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@(item.IsOvertime == true ? "✅" : "❌")</td>
+                        <td>@(item.IsAbsent == true ? "🚫" : "✔️")</td>
+                        <td>@item.BonusAmount</td>
+                        <td>@item.PenaltyAmount</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    private List<UserShiftsNamPk> UserShifts = new();
+    private bool isLoading = false;
+    private bool isDeleting = false;
+    private int selectedId;
+    private string searchNote = string.Empty;
+
+    // 🔗 Base address qua Ocelot Gateway (chú ý đổi IP 10.0.2.2 khi chạy Android emulator)
+    private string baseAddress => "https://10.0.2.2:7243/gateway/UserShiftsNamPks";
+
+    protected override async Task OnInitializedAsync() => await LoadData();
+
+    private HttpClient CreateHttpClient()
+    {
+        var handler = new HttpClientHandler
+        {
+            ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
+        };
+        return new HttpClient(handler);
+    }
+
+    private async Task LoadData()
+    {
+        try
+        {
+            isLoading = true;
+            using var httpClient = CreateHttpClient();
+
+            var response = await httpClient.GetAsync(baseAddress);
+            if (response.IsSuccessStatusCode)
+            {
+                var json = await response.Content.ReadAsStringAsync();
+                UserShifts = System.Text.Json.JsonSerializer.Deserialize<List<UserShiftsNamPk>>(json,
+                    new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new();
+            }
+            else
+            {
+                Console.WriteLine($"❌ Failed to load: {response.StatusCode}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"⚠️ Error loading data: {ex.Message}");
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void SelectRow(int id) => selectedId = id;
+
+    private void NavigateToCreate() => NavigationManager.NavigateTo("/NamPKUserShifts/form");
+    private void NavigateToEdit()
+    {
+        if (selectedId > 0)
+            NavigationManager.NavigateTo($"/NamPKUserShifts/form/{selectedId}");
+    }
+
+    private void NavigateToDetail()
+    {
+        if (selectedId > 0)
+            NavigationManager.NavigateTo($"/NamPKUserShifts/detail/{selectedId}");
+    }
+
+    private async Task ConfirmDelete(int id)
+    {
+        if (id <= 0 || isDeleting) return;
+
+        bool confirmed = await JSRuntime.InvokeAsync<bool>("confirm", $"Are you sure to delete record #{id}?");
+        if (!confirmed) return;
+
+        isDeleting = true;
+        try
+        {
+            using var httpClient = CreateHttpClient();
+            var response = await httpClient.DeleteAsync($"{baseAddress}/{id}");
+            if (response.IsSuccessStatusCode)
+            {
+                UserShifts.RemoveAll(x => x.UserShiftsNamPkId == id);
+                Console.WriteLine($"✅ Deleted ID {id}");
+            }
+            else
+            {
+                Console.WriteLine($"❌ Delete failed for ID {id}");
+            }
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine($"⚠️ Delete error: {e.Message}");
+        }
+        finally
+        {
+            isDeleting = false;
+        }
+    }
+
+    private async Task OnSearch()
+    {
+        if (string.IsNullOrWhiteSpace(searchNote))
+        {
+            await LoadData();
+            return;
+        }
+
+        using var httpClient = CreateHttpClient();
+        var response = await httpClient.GetAsync(baseAddress);
+        if (response.IsSuccessStatusCode)
+        {
+            var json = await response.Content.ReadAsStringAsync();
+            var all = System.Text.Json.JsonSerializer.Deserialize<List<UserShiftsNamPk>>(json,
+                new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new();
+            UserShifts = all.Where(x => x.ManagerNote?.Contains(searchNote, StringComparison.OrdinalIgnoreCase) == true).ToList();
+        }
+    }
+
+    private async Task OnReset()
+    {
+        searchNote = string.Empty;
+        await LoadData();
+    }
+}

@@ -1,0 +1,213 @@
+﻿@page "/NamPKUserShifts/form/{Id:int?}"
+@using EVServiceCenter.MauiBlazorApp.NamPK.Models
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JSRuntime
+
+<h2>@(userShift.UserShiftsNamPkId == 0 ? "➕ Create User Shift" : "✏️ Update User Shift")</h2>
+
+@if (isLoading)
+{
+    <p>⏳ Loading...</p>
+}
+else
+{
+    <EditForm Model="userShift" OnValidSubmit="HandleValidSubmit">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="form-grid">
+
+            <!-- Shift Dropdown -->
+            <div>
+                <label>Shift</label>
+                <InputSelect @bind-Value="userShift.ShiftId" class="form-control">
+                    <option value="">-- Select a Shift --</option>
+                    @foreach (var shift in shifts)
+                    {
+                        <option value="@shift.ShiftNamPkId">
+                            @($"#{shift.ShiftNamPkId} - {shift.WorkingNote} ({shift.TimeStart:HH:mm} - {shift.TimeEnd:HH:mm})")
+                        </option>
+                    }
+                </InputSelect>
+            </div>
+
+            <div>
+                <label>User Id</label>
+                <InputNumber @bind-Value="userShift.UserId" class="form-control" />
+            </div>
+
+            <div>
+                <label>Manager Note</label>
+                <InputText @bind-Value="userShift.ManagerNote" class="form-control" />
+            </div>
+
+            <div>
+                <label>Working Status</label>
+                <InputText @bind-Value="userShift.WorkingStatus" class="form-control" />
+            </div>
+
+            <div>
+                <label>Rating</label>
+                <InputNumber @bind-Value="userShift.Rating" class="form-control" />
+            </div>
+
+            <div>
+                <label>Penalty Amount</label>
+                <InputNumber @bind-Value="userShift.PenaltyAmount" class="form-control" />
+            </div>
+
+            <div>
+                <label>Bonus Amount</label>
+                <InputNumber @bind-Value="userShift.BonusAmount" class="form-control" />
+            </div>
+
+            <div class="checkbox-row">
+                <label><InputCheckbox @bind-Value="IsOvertimeValue" /> Overtime</label>
+                <label><InputCheckbox @bind-Value="IsAbsentValue" /> Absent</label>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="btn btn-primary">
+                    @(userShift.UserShiftsNamPkId == 0 ? "Create" : "Save Changes")
+                </button>
+                <button type="button" class="btn btn-secondary" @onclick="GoBack">Cancel</button>
+            </div>
+        </div>
+    </EditForm>
+}
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    private UserShiftsNamPk userShift = new();
+    private List<ShiftsNamPk> shifts = new();
+    private bool isLoading = false;
+
+    // Base API URLs
+    private string baseAddressUserShift => "https://10.0.2.2:7243/gateway/UserShiftsNamPks";
+    private string baseAddressShifts => "https://10.0.2.2:7243/gateway/ShiftsNamPks";
+
+    public bool IsOvertimeValue
+    {
+        get => userShift.IsOvertime ?? false;
+        set => userShift.IsOvertime = value;
+    }
+
+    public bool IsAbsentValue
+    {
+        get => userShift.IsAbsent ?? false;
+        set => userShift.IsAbsent = value;
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+        await LoadShifts();
+
+        if (Id.HasValue && Id.Value > 0)
+        {
+            await LoadUserShift(Id.Value);
+        }
+
+        isLoading = false;
+    }
+
+    private HttpClient CreateHttpClient()
+    {
+        var handler = new HttpClientHandler
+        {
+            ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
+        };
+        return new HttpClient(handler);
+    }
+
+    private async Task LoadShifts()
+    {
+        try
+        {
+            using var httpClient = CreateHttpClient();
+            var response = await httpClient.GetAsync(baseAddressShifts);
+
+            if (response.IsSuccessStatusCode)
+            {
+                var json = await response.Content.ReadAsStringAsync();
+                shifts = System.Text.Json.JsonSerializer.Deserialize<List<ShiftsNamPk>>(json,
+                    new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new();
+            }
+            else
+            {
+                Console.WriteLine($"❌ Failed to load shifts: {response.StatusCode}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"⚠️ Error loading shifts: {ex.Message}");
+        }
+    }
+
+    private async Task LoadUserShift(int id)
+    {
+        try
+        {
+            using var httpClient = CreateHttpClient();
+            var response = await httpClient.GetAsync($"{baseAddressUserShift}/{id}");
+            if (response.IsSuccessStatusCode)
+            {
+                var json = await response.Content.ReadAsStringAsync();
+                userShift = System.Text.Json.JsonSerializer.Deserialize<UserShiftsNamPk>(json,
+                    new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"⚠️ Error loading user shift: {ex.Message}");
+        }
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        try
+        {
+            using var httpClient = CreateHttpClient();
+            var json = System.Text.Json.JsonSerializer.Serialize(userShift);
+            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+
+            HttpResponseMessage response;
+
+            if (userShift.UserShiftsNamPkId == 0)
+            {
+                response = await httpClient.PostAsync(baseAddressUserShift, content);
+            }
+            else
+            {
+                response = await httpClient.PutAsync($"{baseAddressUserShift}/{userShift.UserShiftsNamPkId}", content);
+            }
+
+            if (response.IsSuccessStatusCode)
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "✅ Saved successfully!");
+                NavigationManager.NavigateTo("/NamPKUserShifts/user-shift-list");
+            }
+            else
+            {
+                var msg = await response.Content.ReadAsStringAsync();
+                await JSRuntime.InvokeVoidAsync("alert", $"Save failed: {response.StatusCode}\n{msg}");
+            }
+        }
+        catch (Exception ex)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", $"Error saving user shift: {ex.Message}");
+        }
+    }
+
+    private void GoBack() => NavigationManager.NavigateTo("/NamPKUserShifts/user-shift-list");
+
+    // Shift model
+    public class ShiftsNamPk
+    {
+        public int ShiftNamPkId { get; set; }
+        public DateTime TimeStart { get; set; }
+        public DateTime TimeEnd { get; set; }
+        public string? WorkingNote { get; set; }
+    }
+}

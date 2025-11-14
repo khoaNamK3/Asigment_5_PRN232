@@ -1,0 +1,102 @@
+﻿@page "/NamPKUserShifts/detail/{Id:int}"
+@using EVServiceCenter.MauiBlazorApp.NamPK.Models
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JSRuntime
+
+<h2 class="page-title">📄 User Shift Detail</h2>
+
+@if (isLoading)
+{
+    <div class="loading-container">
+        <div class="spinner"></div>
+        <p>Loading detail...</p>
+    </div>
+}
+else if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+else if (userShift != null)
+{
+    <div class="detail-card">
+        <h3>🧾 Shift Info</h3>
+        <table class="detail-table">
+            <tr><th>UserShiftNamPkId</th><td>@userShift.UserShiftsNamPkId</td></tr>
+            <tr><th>ShiftId</th><td>@userShift.ShiftId</td></tr>
+            <tr><th>UserId</th><td>@userShift.UserId</td></tr>
+            <tr><th>Manager Note</th><td>@userShift.ManagerNote</td></tr>
+            <tr><th>Working Status</th><td>@userShift.WorkingStatus</td></tr>
+            <tr><th>Rating</th><td>@userShift.Rating</td></tr>
+            <tr><th>CheckInTime</th><td>@userShift.CheckInTime?.ToString("yyyy-MM-dd HH:mm")</td></tr>
+            <tr><th>IsOvertime</th><td>@(userShift.IsOvertime == true ? "✅" : "❌")</td></tr>
+            <tr><th>IsAbsent</th><td>@(userShift.IsAbsent == true ? "🚫" : "✔️")</td></tr>
+            <tr><th>Penalty</th><td>@userShift.PenaltyAmount</td></tr>
+            <tr><th>Bonus</th><td>@userShift.BonusAmount</td></tr>
+            <tr><th>Create Date</th><td>@userShift.CreateDate?.ToString("yyyy-MM-dd")</td></tr>
+            <tr><th>Update Date</th><td>@userShift.UpdateDate?.ToString("yyyy-MM-dd")</td></tr>
+        </table>
+
+        <div class="button-row">
+            <button class="btn btn-secondary" @onclick="GoBack">⬅️ Back</button>
+        </div>
+    </div>
+}
+else
+{
+    <p>No data found.</p>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private UserShiftsNamPk? userShift;
+    private bool isLoading = true;
+    private string? errorMessage;
+
+    // 🔗 API Gateway URL
+    private string baseAddress => "https://10.0.2.2:7243/gateway/UserShiftsNamPks";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDetail();
+    }
+
+    private HttpClient CreateHttpClient()
+    {
+        var handler = new HttpClientHandler
+        {
+            ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
+        };
+        return new HttpClient(handler);
+    }
+
+    private async Task LoadDetail()
+    {
+        try
+        {
+            using var httpClient = CreateHttpClient();
+
+            var response = await httpClient.GetAsync($"{baseAddress}/{Id}");
+            if (response.IsSuccessStatusCode)
+            {
+                var json = await response.Content.ReadAsStringAsync();
+                userShift = System.Text.Json.JsonSerializer.Deserialize<UserShiftsNamPk>(json,
+                    new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            }
+            else
+            {
+                errorMessage = $"❌ Failed to load data (Status: {response.StatusCode})";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"⚠️ Error loading detail: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void GoBack() => NavigationManager.NavigateTo("/NamPKUserShifts/user-shift-list");
+}

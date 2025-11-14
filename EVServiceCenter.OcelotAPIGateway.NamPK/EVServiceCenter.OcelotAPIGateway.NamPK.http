@@ -1,0 +1,6 @@
+@EVServiceCenter.OcelotAPIGateway.NamPK_HostAddress = http://localhost:5204
+
+GET {{EVServiceCenter.OcelotAPIGateway.NamPK_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
